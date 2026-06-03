@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Posts</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .post { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .post h2 { margin: 0 0 10px 0; }
+        .post-meta { color: #666; font-size: 0.9em; }
+        .actions { margin-top: 10px; }
+        .actions a { margin-right: 10px; }
+        .btn { padding: 8px 12px; background: #0066cc; color: white; border-radius: 3px; display: inline-block; }
+        .btn-danger { background: #cc0000; }
+        .btn-success { background: #00cc00; }
+        .empty { color: #999; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>All Posts</h1>
+
+    <p><a href="/" class="btn btn-success">← Back to Home</a> <a href="/posts/create/" class="btn">+ Create New Post</a></p>
+
+    {% if posts %}
+        {% for post in posts %}
+            <div class="post">
+                <h2><a href="/posts/{{ post.id }}/">{{ post.title }}</a></h2>
+                <div class="post-meta">
+                    Created: {{ post.created_at|date:"M d, Y H:i" }}
+                    {% if post.updated_at != post.created_at %}
+                        | Updated: {{ post.updated_at|date:"M d, Y H:i" }}
+                    {% endif %}
+                </div>
+                <p>{{ post.body|truncatewords:20 }}</p>
+                <div class="actions">
+                    <a href="/posts/{{ post.id }}/">View</a>
+                    <a href="/posts/{{ post.id }}/delete/" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">No posts found. <a href="/posts/create/">Create one now</a></p>
+    {% endif %}
+</body>
+</html>
